@@ -1,0 +1,55 @@
+managed implementation in class ZBP_R_CIT_STU_22AD070 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CIT_STU_22AD070 alias ZrCitStu22ad070
+persistent table ZCIT_STU_22AD070
+extensible
+draft table ZCT_STU_22D070_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   StudID;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   StudID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCIT_STU_22AD070 corresponding extensible
+  {
+    StudID = STUD_ID;
+    Name = NAME;
+    Gender = GENDER;
+    Dob = DOB;
+    Phone = PHONE;
+    Email = EMAIL;
+    Course = COURSE;
+    Department = DEPARTMENT;
+    RegDate = REG_DATE;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}
